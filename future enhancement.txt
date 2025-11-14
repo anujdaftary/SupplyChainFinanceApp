@@ -1,0 +1,94 @@
+| Feature                                           | Description                                                                                                                       |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 🔐 **JWT-based Authentication & Role Management** | Implement secure login and token-based access control for `BUYER`, `SUPPLIER`, and `ADMIN` roles using **Spring Security + JWT**. |
+| 📄 **Swagger/OpenAPI Documentation**              | Use **Springdoc OpenAPI** or **Swagger UI** to automatically generate interactive documentation for all REST APIs.                |
+| 📈 **Admin Dashboard APIs**                       | Provide endpoints for total invoices, finance offered, and payments cleared – useful for visual dashboards (charts, KPIs).        |
+| 🧠 **Dynamic Finance Calculation Engine**         | Add a service to calculate early payment discounts dynamically using rate slabs or credit risk scores.                            |
+| 📥 **Early Finance Request Workflow**             | Create a `/request-finance/{invoiceId}` API to trigger a finance request, which the admin can approve or reject.                  |
+| ✉️ **Email Notification Integration**             | Notify users when an invoice is financed, rejected, or nearing due date using **Spring Mail** or a mock SMTP server.              |
+| 🧪 **JUnit & Mockito Testing**                    | Add **unit tests** for services and **integration tests** for controllers to ensure high code coverage and reliability.           |
+| 🐳 **Docker & Docker Compose**                    | Containerize the application and database (MySQL/PostgreSQL) for production-like environment setup.                               |
+| 🧾 **PDF Invoice Generator**                      | Generate downloadable PDFs of invoice summaries using **Apache PDFBox** or **iText**.                                             |
+| 🧹 **Exception Handling with ErrorResponse**      | Centralize error handling using `@ControllerAdvice` and return structured error messages (e.g. timestamp, status, message).       |
+| 📊 **Advanced Filtering and Search**              | Allow invoice search by buyer/supplier name, date range, or amount range using Spring Data Specifications.                        |
+| 🔒 **Rate Limiting for Finance API**              | Add API rate limiting (e.g., using **Bucket4j**) to prevent abuse of the finance approval endpoints.                              |
+| 🧑‍💻 **Admin User Interface (Frontend)**         | Optionally build a **React + Tailwind** frontend dashboard to manage invoices and view system insights.                           |
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔮 Future Enhancements for SCF Project
+1. Advanced Financing Features
+
+Dynamic Interest Rate Engine: Interest rates vary based on risk scoring, payment history, or market conditions.
+
+Partial Financing: Allow buyers to finance only part of the invoice instead of the full amount.
+
+Early Payment Discounts: Buyers paying before the due date get discounts.
+
+Multi-Invoice Financing: Combine multiple small invoices into one financing request.
+----------------------------------------------------------------------------------------
+2. Risk & Credit Assessment
+
+Credit Scoring System: Rate suppliers & buyers based on payment history.
+
+Fraud Detection: AI/ML algorithms to flag suspicious invoices (e.g., duplicate or inflated invoices).
+
+Limit Management: Each buyer/supplier has a financing limit based on credit profile.
+-------------------------------------------------------------------------------------------------
+3. Bank & NBFC Integrations
+
+Integration with Real Banks: APIs for fund disbursement & repayment.
+
+Escrow Accounts: Hold payments until conditions are met.
+
+Multiple Financing Partners: Allow choosing between different lenders.
+----------------------------------------------------------------------------
+4. Analytics & Dashboards
+
+Invoice Aging Reports: Track overdue invoices.
+
+Financing Utilization Reports: How much financing a buyer has availed.
+
+Cash Flow Forecasting: Predict supplier liquidity.
+
+Role-Based Dashboards:
+
+Supplier → Cash flow summary
+
+Buyer → Outstanding payables
+
+Admin → System-wide reports
+----------------------------------------------------------------------------------
+5. Notifications & Workflow Automation
+
+Email/SMS Notifications: For invoice creation, financing approval, and payment settlement.
+
+Reminder System: Notify buyers before due dates.
+
+Approval Workflows: Multi-level approvals (Manager → Admin).
+-----------------------------------------------------------------------------------------
+6. Security & Compliance
+
+Audit Trail Enhancements: Track user actions at field level.
+
+Data Encryption: Encrypt sensitive data like transaction details.
+
+Regulatory Compliance: Adapt to RBI/SEBI or global SCF regulations (Basel III, AML, KYC).
+
+7. Scalability & Performance
+------------------------------------------------------------------------------------------
+Microservices Architecture: Split into Auth, Invoice, Financing, Audit services.
+
+Caching with Redis: Speed up frequent queries.
+
+Async Processing with Kafka/RabbitMQ: For large-volume transactions.
+---------------------------------------------------------------------------------------
+8. Extensibility
+
+Multi-Currency Support: Convert invoice amounts in real-time.
+
+Blockchain for Transparency: Immutable ledger for invoices & financing.
+
+Third-party Integrations: ERP systems (SAP, Oracle) for auto-invoice uploads.
+-------------------------------------------------------------------------------------
+✅ With these enhancements, your project moves from a demo backend → to a real-world fintech-grade SCF platform.

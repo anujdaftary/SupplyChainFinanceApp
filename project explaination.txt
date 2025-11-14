@@ -1,0 +1,165 @@
+📌 Supply Chain Finance Backend Project (Spring Boot + MySQL + JWT)
+
+This project is an end-to-end backend solution that simulates a real-world Supply Chain Finance (SCF) platform.
+It enables Suppliers, Buyers, and Admins to collaborate digitally for invoice management, financing requests, payments,
+ and auditing — all built on top of a secure, modular, and extensible architecture.
+-----------------------------------------------------------------------------------------------
+🔹 Core Features
+1. Authentication & Authorization (JWT)
+
+-> Users: Supplier, Buyer, Admin
+-> Register & Login APIs with secure password hashing (BCrypt).
+
+->JWT-based authentication to secure endpoints.
+
+->Role-based access control:
+
+Suppliers → create invoices.
+Buyers → view/settle invoices, request financing.
+Admin → approve financing, audit monitoring.
+-------------------------------------------------------------------
+2. Invoice Management
+
+->Suppliers upload/create invoices for Buyers.
+
+Invoices include:
+
+amount
+
+dueDate
+
+supplierId
+
+buyerId
+
+status (PENDING, APPROVED, PAID, FINANCED, etc.)
+
+Buyers can view invoices assigned to them.
+
+Invoice lifecycle:
+Created → Approved → Paid → Financed
+-----------------------------------------------------------
+3. Financing Workflow
+
+Buyer can request financing for a supplier’s invoice.
+
+Financing stages:
+
+Request → Buyer submits financing request linked to invoice.
+
+Approve → Admin reviews & approves financing request.
+
+Disburse → Funds are disbursed to Supplier.
+
+Settle → Payment is settled by Buyer.
+
+Entities:
+
+FinancingRequest
+
+PaymentTransaction
+
+FinanceStatus (REQUESTED, APPROVED, DISBURSED, SETTLED)
+--------------------------------------------------------------------
+4. Audit Logging
+
+Every important action (invoice creation, financing approval, disbursement, settlement) is logged in AuditLog table.
+
+Captures:
+
+userId
+
+action
+
+timestamp
+
+details (metadata about the operation)
+
+Ensures traceability and compliance — critical in finance systems.
+--------------------------------------------------------------------------
+🔹 Business Flows
+📍 Flow 1: Invoice Lifecycle
+
+Supplier logs in → creates invoice for Buyer.
+
+Buyer logs in → views invoice.
+
+Buyer pays OR requests financing.
+
+Invoice status updates accordingly.
+-------------------------------------------------------
+📍 Flow 2: Financing Lifecycle
+
+Buyer requests financing on pending invoice.
+
+Admin reviews → approves/rejects request.
+
+If approved:
+
+Payment transaction created.
+
+Status: DISBURSED.
+
+Buyer eventually settles invoice → status: SETTLED.
+
+All actions logged in AuditLog.
+--------------------------------------------------------------
+🔹 Tech Stack
+
+Backend Framework: Spring Boot (REST APIs, Dependency Injection)
+
+Security: Spring Security + JWT
+
+Database: MySQL (entities mapped via JPA/Hibernate)
+
+Build Tool: Maven/Gradle
+
+Testing: JUnit + Mockito
+
+Logging: Slf4j/Logback
+---------------------------------------------------------------------
+🔹 Architecture
+
+Organized as modular layers:
+
+Entities → Represent DB tables (User, Invoice, FinancingRequest, PaymentTransaction, AuditLog).
+
+DTOs → Handle request/response objects cleanly.
+
+Repositories → JPA interfaces for DB access.
+
+Services → Contain business logic (invoice handling, financing flow, audit logging).
+
+Controllers → Expose REST APIs for clients.
+---------------------------------------------------------------------------------------------
+🔹 Example Use Case
+
+👉 Scenario:
+A Supplier delivers goods worth ₹50,000 to a Buyer, with a payment due in 30 days.
+Supplier needs immediate funds, so Buyer requests financing.
+
+Supplier creates invoice (₹50,000, due in 30 days).
+
+Buyer requests financing.
+
+Admin approves and disburses loan to Supplier.
+
+Audit log records each step.
+
+When due, Buyer settles payment → financing request is marked SETTLED.
+
+This mimics how SCF works in banks & fintech companies.
+-------------------------------------------------------------------------------
+🔹 Benefits of This Project
+
+End-to-end SCF Simulation → mirrors real fintech workflows.
+
+Role-based security → ensures only correct actors perform actions.
+
+Audit logging → enterprise-grade traceability.
+
+Scalable modular design → easy to add more features (e.g., dynamic interest rates, repayment schedules).
+
+Interview-ready → demonstrates both backend architecture and financial domain knowledge.
+
+✅ In summary, this project is a mini-banking backend for Supply Chain Finance, built with Spring Boot + JWT + MySQL, with Invoices + Financing + AuditLog flows covered securely and efficiently.
